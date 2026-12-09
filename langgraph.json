@@ -1,0 +1,8 @@
+{
+  "dependencies": ["./"],
+  "graphs": {
+    "ibu": "./graph.py:graf_ibu",
+    "rekap_harian": "./graph.py:graf_rekap"
+  },
+  "env": ".env"
+}

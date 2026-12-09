@@ -1,0 +1,17 @@
+RiskLevel
+low risk     234
+high risk    112
+mid risk     106
+              precision    recall  f1-score   support
+
+    low risk      0.721     0.816     0.766       234
+    mid risk      0.312     0.236     0.269       106
+   high risk      0.738     0.705     0.721       112
+
+    accuracy                          0.653       452
+   macro avg      0.591     0.586     0.585       452
+weighted avg      0.629     0.653     0.638       452
+
+[[191  35   8]
+ [ 61  25  20]
+ [ 13  20  79]]

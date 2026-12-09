@@ -1,0 +1,20 @@
+"""Uji Conditional Routing: tampilkan urutan agen yang dilewati tiap kasus (mode rekap = bidan tidak ditanya langsung)."""
+from graph import graf_ibu
+
+KASUS = {
+    "Risiko rendah": {"Age": 25, "SystolicBP": 110, "DiastolicBP": 89, "BS": 7.01, "BodyTemp": 98, "HeartRate": 77},
+    "Risiko sedang": {"Age": 20, "SystolicBP": 120, "DiastolicBP": 75, "BS": 7.01, "BodyTemp": 100, "HeartRate": 70},
+    "Risiko tinggi": {"Age": 35, "SystolicBP": 140, "DiastolicBP": 90, "BS": 13, "BodyTemp": 98, "HeartRate": 70},
+    "Model ragu": {"Age": 22, "SystolicBP": 90, "DiastolicBP": 60, "BS": 6.9, "BodyTemp": 98, "HeartRate": 76},
+    "Data tidak wajar": {"Age": 23, "SystolicBP": 100, "DiastolicBP": 65, "BS": 7, "BodyTemp": 98, "HeartRate": 7},
+}
+
+for nama, data in KASUS.items():
+    jalur, akhir = [], {}
+    for langkah in graf_ibu.stream({"data_mentah": data, "mode_rekap": True}, stream_mode="updates"):
+        for node, isi in langkah.items():
+            jalur.append(node)
+            akhir.update(isi or {})
+    print(f"{nama:<17}| risiko={akhir.get('risiko')} keyakinan={akhir.get('keyakinan')} "
+          f"| bidan={akhir.get('perlu_bidan', '-')} | revisi={akhir.get('jumlah_revisi')}")
+    print("   jalur:", " -> ".join(jalur))

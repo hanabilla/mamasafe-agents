@@ -1,0 +1,5 @@
+Ibu A -> bidan ditanya: konfirmasi risiko tinggi sebelum rujuk | tebakan: tinggi
+Ibu A -> tinggi 1.0 | rujukan ke RS + ringkasan pemeriksaan | revisi: 1 | Ibu, hasil pemeriksaan menunjukkan perlu rujukan ke RS + ringkasan pemeriksaan. Silakan hubungi bidan bila ada keluhan.
+Ibu B -> bidan ditanya: data tidak wajar | tebakan: None
+Ibu B -> rendah None | edukasi gizi dan tanda bahaya kehamilan | revisi: 0 | Ibu, hasil pemeriksaan menunjukkan perlu edukasi gizi dan tanda bahaya kehamilan. Silakan hubungi bidan bila ada keluhan.
+Rekap 20 ibu: {'dirujuk': 9, 'kontrol': 6, 'edukasi': 5} | antrean bidan: 13

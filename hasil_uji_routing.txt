@@ -1,0 +1,10 @@
+Risiko rendah    | risiko=rendah keyakinan=0.87 | bidan=- | revisi=0
+   jalur: pemeriksa_data -> penilai_risiko -> agen_edukasi -> penulis_pesan -> pemeriksa_keamanan
+Risiko sedang    | risiko=sedang keyakinan=0.78 | bidan=- | revisi=0
+   jalur: pemeriksa_data -> penilai_risiko -> agen_jadwal_kontrol -> penulis_pesan -> pemeriksa_keamanan
+Risiko tinggi    | risiko=tinggi keyakinan=1.0 | bidan=['konfirmasi risiko tinggi sebelum rujuk'] | revisi=1
+   jalur: pemeriksa_data -> penilai_risiko -> konfirmasi_rujukan -> agen_rujukan -> penulis_pesan -> pemeriksa_keamanan -> penulis_pesan -> pemeriksa_keamanan
+Model ragu       | risiko=sedang keyakinan=0.54 | bidan=['model ragu'] | revisi=0
+   jalur: pemeriksa_data -> penilai_risiko -> review_bidan -> agen_jadwal_kontrol -> penulis_pesan -> pemeriksa_keamanan
+Data tidak wajar | risiko=sedang keyakinan=None | bidan=['data tidak wajar'] | revisi=0
+   jalur: pemeriksa_data -> review_bidan -> agen_jadwal_kontrol -> penulis_pesan -> pemeriksa_keamanan
