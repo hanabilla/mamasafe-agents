@@ -9,7 +9,7 @@ from state import StateIbu
 
 KOLOM = ["Age", "SystolicBP", "DiastolicBP", "BS", "BodyTemp", "HeartRate"]
 LABEL = {"low risk": "rendah", "mid risk": "sedang", "high risk": "tinggi"}
-AMBANG_RAGU = 0.6  # keyakinan di bawah ambang ini diteruskan ke bidan
+AMBANG_RAGU = 0.5  # di bawah ini diteruskan ke bidan; alasan angkanya ada di hasil_evaluasi.txt
 MODEL = joblib.load(Path(__file__).with_name("model.pkl"))
 
 def rapikan(data):

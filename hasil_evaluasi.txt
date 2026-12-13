@@ -1,17 +1,23 @@
-RiskLevel
-low risk     234
-high risk    112
-mid risk     106
-              precision    recall  f1-score   support
+baris: 1014 duplikat: 562
+baris dengan angka sama tetapi label berbeda: 71 dari 452
 
-    low risk      0.721     0.816     0.766       234
-    mid risk      0.312     0.236     0.269       106
-   high risk      0.738     0.705     0.721       112
+Model                 Akurasi  F1 macro  Rec.rendah  Rec.sedang  Rec.tinggi
+Tebak mayoritas         0.518     0.227       1.000       0.000       0.000
+Logistic Regression     0.587     0.556       0.665       0.328       0.670
+SVM                     0.678     0.614       0.817       0.276       0.768
+RF versi progres        0.656     0.595       0.799       0.255       0.737
+RF final                0.694     0.641       0.793       0.318       0.844
 
-    accuracy                          0.653       452
-   macro avg      0.591     0.586     0.585       452
-weighted avg      0.629     0.653     0.638       452
+Matriks kebingungan RF final (baris = asli, kolom = tebakan; rendah, sedang, tinggi), seed 42
+[[187  38   9]
+ [ 49  31  26]
+ [  7  11  94]]
 
-[[191  35   8]
- [ 61  25  20]
- [ 13  20  79]]
+Ambang    Kasus ragu  Akurasi otomatis  Tinggi lolos tanpa bidan  Total ke bidan
+0               0.0%             69.4%             17.5 dari 112           28.5%
+0.4             4.4%             71.4%             15.0 dari 112           31.4%
+0.45           10.0%             73.8%             11.2 dari 112           35.1%
+0.5            22.6%             77.0%              6.8 dari 112           45.8%
+0.55           38.8%             77.8%              4.5 dari 112           59.7%
+0.6            56.1%             77.4%              2.2 dari 112           75.1%
+0.65           70.0%             81.5%              0.5 dari 112           85.5%
