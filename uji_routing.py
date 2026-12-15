@@ -20,11 +20,12 @@ for nama, data in KASUS.items():
     print("   jalur:", " -> ".join(jalur))
 
 # Jawaban resume dari Studio bisa berupa teks
+import json
 from agents import baca_jawaban
-for j in ({"risiko": "tinggi"}, '{"risiko": "tinggi"}', "tinggi", " Tinggi ", '"tinggi"'):
+for j in ({"risiko": "tinggi"}, '{"risiko": "tinggi"}', "tinggi", " Tinggi ", '"tinggi"', json.dumps('{"risiko": "tinggi"}'), {"resume": "tinggi"}):
     assert baca_jawaban(j) == "tinggi", j
 try:
-    baca_jawaban("tingi"); raise AssertionError("salah ketik harus ditolak")
+    baca_jawaban('"'); raise AssertionError("salah ketik harus ditolak")
 except ValueError:
     pass
 print("jawaban bidan: dict, teks JSON, dan teks biasa diterima")

@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import joblib
@@ -43,16 +44,12 @@ def tanya_bidan(s: StateIbu, alasan: str):
 
 
 def baca_jawaban(jawaban):
-    """Kotak resume di Studio mengirim teks; terima {"risiko": "tinggi"}, teks JSON-nya, atau cukup "tinggi"."""
-    if isinstance(jawaban, str):
-        try:
-            jawaban = json.loads(jawaban)
-        except ValueError:
-            pass
-    risiko = str(jawaban.get("risiko") if isinstance(jawaban, dict) else jawaban).strip().strip('"').lower()
-    if risiko not in LABEL.values():
-        raise ValueError(f'jawaban bidan tidak dikenal: {jawaban!r}; isi rendah, sedang, atau tinggi')
-    return risiko
+    """Kotak resume di Studio bisa mengirim teks, teks JSON, atau JSON yang terbungkus dua kali; cukup cari label risikonya."""
+    ketemu = set(re.findall(r"rendah|sedang|tinggi", json.dumps(jawaban).lower()))
+    if len(ketemu) != 1:
+        raise ValueError(f"jawaban bidan tidak dikenal: {jawaban!r}. Isi kotak resume dengan: tinggi, sedang, atau rendah")
+    return ketemu.pop()
+
 
 # Titik bidan 1 & 2: data aneh atau model ragu
 def review_bidan(s: StateIbu):
