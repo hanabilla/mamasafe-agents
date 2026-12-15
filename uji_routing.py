@@ -18,3 +18,13 @@ for nama, data in KASUS.items():
     print(f"{nama:<17}| risiko={akhir.get('risiko')} keyakinan={akhir.get('keyakinan')} "
           f"| bidan={akhir.get('perlu_bidan', '-')} | revisi={akhir.get('jumlah_revisi')}")
     print("   jalur:", " -> ".join(jalur))
+
+# Jawaban resume dari Studio bisa berupa teks
+from agents import baca_jawaban
+for j in ({"risiko": "tinggi"}, '{"risiko": "tinggi"}', "tinggi", " Tinggi ", '"tinggi"'):
+    assert baca_jawaban(j) == "tinggi", j
+try:
+    baca_jawaban("tingi"); raise AssertionError("salah ketik harus ditolak")
+except ValueError:
+    pass
+print("jawaban bidan: dict, teks JSON, dan teks biasa diterima")

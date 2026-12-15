@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import joblib
@@ -38,7 +39,20 @@ def tanya_bidan(s: StateIbu, alasan: str):
         return {"perlu_bidan": s.get("perlu_bidan", []) + [alasan]}
     jawaban = interrupt({"alasan": alasan, "data": s["data_bersih"],
                          "tebakan_model": s.get("risiko"), "keyakinan": s.get("keyakinan")})
-    return {"risiko": jawaban["risiko"]}
+    return {"risiko": baca_jawaban(jawaban)}
+
+
+def baca_jawaban(jawaban):
+    """Kotak resume di Studio mengirim teks; terima {"risiko": "tinggi"}, teks JSON-nya, atau cukup "tinggi"."""
+    if isinstance(jawaban, str):
+        try:
+            jawaban = json.loads(jawaban)
+        except ValueError:
+            pass
+    risiko = str(jawaban.get("risiko") if isinstance(jawaban, dict) else jawaban).strip().strip('"').lower()
+    if risiko not in LABEL.values():
+        raise ValueError(f'jawaban bidan tidak dikenal: {jawaban!r}; isi rendah, sedang, atau tinggi')
+    return risiko
 
 # Titik bidan 1 & 2: data aneh atau model ragu
 def review_bidan(s: StateIbu):
