@@ -28,4 +28,9 @@ try:
     baca_jawaban('"'); raise AssertionError("salah ketik harus ditolak")
 except ValueError:
     pass
-print("jawaban bidan: dict, teks JSON, dan teks biasa diterima")
+from langgraph.types import Command
+from graph import graf_ibu_terminal
+cfg = {"configurable": {"thread_id": "resume-kosong"}}
+graf_ibu_terminal.invoke({"data_mentah": KASUS["Risiko tinggi"]}, cfg)
+assert graf_ibu_terminal.invoke(Command(resume=""), cfg)["risiko"] == "tinggi"
+print("jawaban bidan: dict, teks JSON, dan teks biasa diterima; resume kosong = setuju dengan model")

@@ -39,7 +39,10 @@ def tanya_bidan(s: StateIbu, alasan: str):
     if s.get("mode_rekap"):
         return {"perlu_bidan": s.get("perlu_bidan", []) + [alasan]}
     jawaban = interrupt({"alasan": alasan, "data": s["data_bersih"],
-                         "tebakan_model": s.get("risiko"), "keyakinan": s.get("keyakinan")})
+                         "tebakan_model": s.get("risiko"), "keyakinan": s.get("keyakinan"),
+                         "petunjuk": "isi tinggi, sedang, atau rendah; resume kosong berarti setuju dengan tebakan model"})
+    if jawaban in ("", None, {}) and s.get("risiko"):  # sebagian versi Studio mengirim resume kosong
+        return {"risiko": s["risiko"]}
     return {"risiko": baca_jawaban(jawaban)}
 
 
